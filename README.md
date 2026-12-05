@@ -15,6 +15,10 @@
 
 A **pgRouting and PostGIS network-analysis cookbook** for shortest paths, driving-distance areas, isochrones, turn restrictions, and routing-cost models. Deterministic synthetic networks exercise the documented SQL with PostgreSQL, PostGIS, and pgRouting in CI. The examples support GIS analysts and spatial database developers; calculated routes are graph results, not proof of real-world safety, legal access, current conditions, or accessibility.
 
+## GIS consulting
+
+These patterns come from real client work. Alex Zelenski — a GIS consultant in New Smyrna Beach, Florida, operating as ZQM Computing — offers PostGIS/QGIS development, spatial ETL, parcel wetland and flood screening, and workflow QA for engineering and environmental teams in Volusia County and beyond. Learn more: https://zqmlabs.com/computing/gis-consulting-new-smyrna-beach/
+
 ## Repository role and status
 
 **Status:** Active, public.
