@@ -105,6 +105,32 @@ CI runs `ruff check` / `ruff format --check` on Python files and the pytest suit
 - K-shortest paths (`pgr_KSP`) for alternative-route generation
 - Real OSM extract walkthrough (download → osm2pgrouting → topology)
 
+## Coordinate reference systems and network semantics
+
+The examples operate on explicitly prepared network geometries and cost attributes. Confirm the source CRS, coordinate units, topology, edge direction, cost/reverse-cost fields, turn restrictions, and network snapping before applying a query to a real road, utility, or trail network. A shortest path is a graph result over the supplied topology; it does not establish legal access, current road conditions, safety, capacity, or accessibility.
+
+## Data provenance and licensing
+
+The example networks are deterministic synthetic fixtures. They validate SQL patterns and expected graph behavior, not real-world travel times, road access, utility connectivity, or routing suitability. Real network use requires source provenance, update date, access restrictions, CRS, topology QA, and cost-model documentation. Repository code is MIT-licensed; PostgreSQL, PostGIS, pgRouting, Docker images, and external network data retain their own terms.
+
+## Performance and operational limits
+
+CI runs every checked-in SQL example against the pinned pgRouting container. These examples do not benchmark large production graphs, concurrent workloads, routing latency, or operational failover. Performance depends on graph size, topology quality, index coverage, cost model, PostgreSQL configuration, and hardware. Test representative networks and query plans before deployment.
+
+## Security
+
+The local Compose file publishes PostgreSQL on host port 5432 and uses the example credentials `gis/gis`. This is a disposable development fixture, not a secure database deployment. Do not expose it to untrusted networks or load sensitive production data into it. Use unique credentials, least-privilege roles, network restrictions, and protected backups for real deployments. Keep secrets and private network datasets out of Git.
+
+## Relationships
+
+- **Database patterns:** [PostGIS cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers spatial SQL, indexing, and data-quality patterns.
+- **Planning workbench:** [ZQM Utility Master](https://github.com/ZQM-Computing/zqm-utility-master) is a separate utility-planning application; this cookbook is a pattern reference, not its runtime dependency.
+- **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the ZQM Computing cookbook series.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. CI runs the SQL examples against PostgreSQL 15, PostGIS 3.5, and pgRouting 3.7.3 in a disposable service container, plus the configured Python/docs checks. These versions and results are commit-specific; Markdown-only changes are excluded by workflow path filters.
+
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/ZQM-Computing/pgrouting-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
