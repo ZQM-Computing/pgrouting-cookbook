@@ -13,9 +13,11 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/pgrouting-cookbook?style=social)
 [![CI](https://github.com/ZQM-Computing/pgrouting-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/pgrouting-cookbook/actions/workflows/ci.yml)
 
+## Purpose and scope
+
 A **pgRouting and PostGIS network-analysis cookbook** for shortest paths, driving-distance areas, isochrones, turn restrictions, and routing-cost models. Deterministic synthetic networks exercise the documented SQL with PostgreSQL, PostGIS, and pgRouting in CI. The examples support GIS analysts and spatial database developers; calculated routes are graph results, not proof of real-world safety, legal access, current conditions, or accessibility.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public.
 
@@ -105,7 +107,7 @@ CI runs `ruff check` / `ruff format --check` on Python files and the pytest suit
 - K-shortest paths (`pgr_KSP`) for alternative-route generation
 - Real OSM extract walkthrough (download → osm2pgrouting → topology)
 
-## Coordinate reference systems and network semantics
+## Coordinate reference systems and spatial semantics
 
 The examples operate on explicitly prepared network geometries and cost attributes. Confirm the source CRS, coordinate units, topology, edge direction, cost/reverse-cost fields, turn restrictions, and network snapping before applying a query to a real road, utility, or trail network. A shortest path is a graph result over the supplied topology; it does not establish legal access, current road conditions, safety, capacity, or accessibility.
 
