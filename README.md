@@ -21,13 +21,13 @@ A **pgRouting and PostGIS network-analysis cookbook** for shortest paths, drivin
 
 **What this repository is:** pgRouting patterns for PostGIS network analysis — shortest path, driving distance, isochrones, turn restrictions, and traffic-aware routing, all on synthetic data.
 
-**What it contributes:** Part of the ZQM Computing public geospatial portfolio — production-grade pattern and reference repositories that document geospatial engineering practice across the stack. This repository is the reusable pattern library for its layer: working code and runbooks that practitioners can lift into their own pipelines, and portfolio evidence of the engineering practice behind ZQM Computing. The umbrella index for the series is [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks).
+**What it contributes:** Part of the ZQM Computing public geospatial portfolio — reproducible pattern and reference repositories that document geospatial engineering practice across the stack. This repository is a reusable pattern library: example SQL and runbooks that practitioners can review and adapt to their own networks, data, and operational constraints. The umbrella index for the series is [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks).
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification. This repository is standalone — no other repository or deployment depends on it.
 
 ## Who this is for
 
-GIS analysts, logistics planners, and anyone who needs routing answers out of a PostGIS database: pgRouting turns a table of road segments into a routable network, and these patterns show the queries that matter in production.
+GIS analysts, logistics planners, and developers evaluating network analysis in PostGIS. pgRouting provides graph algorithms over prepared network data; these examples demonstrate representative query patterns on synthetic networks.
 
 ## Prerequisites
 
