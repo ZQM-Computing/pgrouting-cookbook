@@ -13,9 +13,14 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/pgrouting-cookbook?style=social)
 [![CI](https://github.com/ZQM-Computing/pgrouting-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/pgrouting-cookbook/actions/workflows/ci.yml)
 
+
 ## Purpose and scope
 
 A **pgRouting and PostGIS network-analysis cookbook** for shortest paths, driving-distance areas, isochrones, turn restrictions, and routing-cost models. Deterministic synthetic networks exercise the documented SQL with PostgreSQL, PostGIS, and pgRouting in CI. The examples support GIS analysts and spatial database developers; calculated routes are graph results, not proof of real-world safety, legal access, current conditions, or accessibility.
+
+### Who this is for
+
+GIS analysts, logistics planners, and developers evaluating network analysis in PostGIS. pgRouting provides graph algorithms over prepared network data; these examples demonstrate representative query patterns on synthetic networks.
 
 ## Status
 
@@ -27,15 +32,20 @@ A **pgRouting and PostGIS network-analysis cookbook** for shortest paths, drivin
 
 **Standing:** This repository is maintained independently. Automated checks cover only the paths and environments configured in its workflows; they do not establish production readiness or operational certification. This repository is standalone — no other repository or deployment depends on it.
 
-## Who this is for
-
-GIS analysts, logistics planners, and developers evaluating network analysis in PostGIS. pgRouting provides graph algorithms over prepared network data; these examples demonstrate representative query patterns on synthetic networks.
-
 ## Prerequisites
 
 - Docker and Docker Compose (recommended — the repo ships a `docker-compose.yml` with PostgreSQL 15, PostGIS 3.5, and pgRouting 3.7.3), or
 - Your own PostgreSQL 15+ with PostGIS 3.5+ and pgRouting 3.7+
 - `psql` client
+
+No package to install — the examples are SQL files run against the database in Docker (see Quickstart). The Python validation suite only needs pytest:
+
+```bash
+pip install pytest
+pytest
+```
+
+*Part of [ZQM Computing](https://github.com/ZQM-Computing) — geospatial engineering, scientific computing, and infrastructure patterns; the geospatial arm of [ZQM Labs](https://zqmlabs.com), makers of Z's Quests & Mischief location games.*
 
 ## Quickstart
 
@@ -49,7 +59,9 @@ psql -h localhost -U gis -d gis -f examples/01-dijkstra/run.sql
 
 Each example is a single self-contained `run.sql`: it builds a small synthetic network, runs the pgRouting function, and prints the result. Point `psql` at any example directory's `run.sql` to try it.
 
-## Usage
+## Examples / Patterns
+
+### Usage
 
 Each pattern is a self-contained, runnable example. Start from the
 [Quickstart](#quickstart), then open any entry in the [Patterns](#patterns)
@@ -57,7 +69,7 @@ list and run it end to end. Copy the pattern into your own project and
 swap in your data — the patterns are reference implementations, not a
 package to install.
 
-## Patterns
+### Patterns
 
 | # | Example | What it demonstrates |
 | --- | --------- | ---------------------- |
@@ -74,7 +86,7 @@ package to install.
 | 11 | `11-traffic-routing` | Traffic-adjusted costs using a synthetic multiplier table (single snapshot, not a time-dependent model) |
 | 12 | `12-geometry-export` | Exporting route geometry as GeoJSON |
 
-## Repository layout
+### Repository layout
 
 ```text
 pgrouting-cookbook/
@@ -93,6 +105,8 @@ pgrouting-cookbook/
 
 ## Validation
 
+### Validation
+
 ```bash
 pip install pytest
 pytest            # checks the exact example inventory and basic SQL structure
@@ -101,11 +115,11 @@ pytest            # checks the exact example inventory and basic SQL structure
 
 CI runs `ruff check` / `ruff format --check` on Python files and the pytest suite on every push and pull request.
 
-## Roadmap
+### Documentation and validation
 
-- Contraction hierarchies (`pgr_contraction`) for large-network speedups
-- K-shortest paths (`pgr_KSP`) for alternative-route generation
-- Real OSM extract walkthrough (download → osm2pgrouting → topology)
+For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+
+The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
 
 ## Coordinate reference systems and spatial semantics
 
@@ -117,6 +131,8 @@ The example networks are deterministic synthetic fixtures. They validate SQL pat
 
 ## Performance and operational limits
 
+### Performance and operational limits
+
 CI runs every checked-in SQL example against the pinned pgRouting container. These examples do not benchmark large production graphs, concurrent workloads, routing latency, or operational failover. Performance depends on graph size, topology quality, index coverage, cost model, PostgreSQL configuration, and hardware. Test representative networks and query plans before deployment.
 
 ## Security
@@ -125,19 +141,13 @@ The local Compose file publishes PostgreSQL on host port 5432 and uses the examp
 
 ## Relationships
 
+### Relationships
+
 - **Database patterns:** [PostGIS cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers spatial SQL, indexing, and data-quality patterns.
 - **Planning workbench:** [ZQM Utility Master](https://github.com/ZQM-Computing/zqm-utility-master) is a separate utility-planning application; this cookbook is a pattern reference, not its runtime dependency.
 - **Portfolio index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the ZQM Computing cookbook series.
 
-## Maintenance
-
-Maintained independently by ZQM Computing. CI runs the SQL examples against PostgreSQL 15, PostGIS 3.5, and pgRouting 3.7.3 in a disposable service container, plus the configured Python/docs checks. These versions and results are commit-specific; Markdown-only changes are excluded by workflow path filters.
-
-## Contributing
-
-See [CONTRIBUTING.md](https://github.com/ZQM-Computing/pgrouting-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
-## Related repositories
+### Related repositories
 
 - [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — PostGIS SQL examples: spatial indexing, joins & KNN, SRID management, vector tiles, data quality, partitioning
 - [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) — DuckDB Spatial patterns for analytical geospatial SQL: GeoParquet, spatial joins, KNN, H3 aggregation — no server required
@@ -154,22 +164,21 @@ See [CONTRIBUTING.md](https://github.com/ZQM-Computing/pgrouting-cookbook/blob/m
 - [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) — Proxmox VE + Ceph operations runbooks: health checks, backup discipline, OSD replacement, upgrade checklists
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for all ZQM geospatial pattern repos
 
-## Documentation and validation
+## Maintenance
 
-For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+### Maintenance
 
-The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
+Maintained independently by ZQM Computing. CI runs the SQL examples against PostgreSQL 15, PostGIS 3.5, and pgRouting 3.7.3 in a disposable service container, plus the configured Python/docs checks. These versions and results are commit-specific; Markdown-only changes are excluded by workflow path filters.
 
-## Installation
+### Roadmap
 
-No package to install — the examples are SQL files run against the database in Docker (see Quickstart). The Python validation suite only needs pytest:
+- Contraction hierarchies (`pgr_contraction`) for large-network speedups
+- K-shortest paths (`pgr_KSP`) for alternative-route generation
+- Real OSM extract walkthrough (download → osm2pgrouting → topology)
 
-```bash
-pip install pytest
-pytest
-```
+## Contributing
 
-*Part of [ZQM Computing](https://github.com/ZQM-Computing) — geospatial engineering, scientific computing, and infrastructure patterns; the geospatial arm of [ZQM Labs](https://zqmlabs.com), makers of Z's Quests & Mischief location games.*
+See [CONTRIBUTING.md](https://github.com/ZQM-Computing/pgrouting-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
