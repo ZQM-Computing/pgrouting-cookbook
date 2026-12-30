@@ -13,7 +13,6 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/pgrouting-cookbook?style=social)
 [![CI](https://github.com/ZQM-Computing/pgrouting-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/pgrouting-cookbook/actions/workflows/ci.yml)
 
-
 ## Purpose and scope
 
 A **pgRouting and PostGIS network-analysis cookbook** for shortest paths, driving-distance areas, isochrones, turn restrictions, and routing-cost models. Deterministic synthetic networks exercise the documented SQL with PostgreSQL, PostGIS, and pgRouting in CI. The examples support GIS analysts and spatial database developers; calculated routes are graph results, not proof of real-world safety, legal access, current conditions, or accessibility.
@@ -109,8 +108,6 @@ pgrouting-cookbook/
 
 ## Validation
 
-### Validation
-
 ```bash
 pip install pytest
 pytest            # checks the exact example inventory and basic SQL structure
@@ -135,8 +132,6 @@ The example networks are deterministic synthetic fixtures. They validate SQL pat
 
 ## Performance and operational limits
 
-### Performance and operational limits
-
 CI runs every checked-in SQL example against the pinned pgRouting container. These examples do not benchmark large production graphs, concurrent workloads, routing latency, or operational failover. Performance depends on graph size, topology quality, index coverage, cost model, PostgreSQL configuration, and hardware. Test representative networks and query plans before deployment.
 
 ## Security
@@ -144,8 +139,6 @@ CI runs every checked-in SQL example against the pinned pgRouting container. The
 The local Compose file publishes PostgreSQL on host port 5432 and uses the example credentials `gis/gis`. This is a disposable development fixture, not a secure database deployment. Do not expose it to untrusted networks or load sensitive production data into it. Use unique credentials, least-privilege roles, network restrictions, and protected backups for real deployments. Keep secrets and private network datasets out of Git.
 
 ## Relationships
-
-### Relationships
 
 - **Database patterns:** [PostGIS cookbook](https://github.com/ZQM-Computing/postgis-cookbook) covers spatial SQL, indexing, and data-quality patterns.
 - **Planning workbench:** [ZQM Utility Master](https://github.com/ZQM-Computing/zqm-utility-master) is a separate utility-planning application; this cookbook is a pattern reference, not its runtime dependency.
@@ -169,8 +162,6 @@ The local Compose file publishes PostgreSQL on host port 5432 and uses the examp
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for all ZQM geospatial pattern repos
 
 ## Maintenance
-
-### Maintenance
 
 Maintained independently by ZQM Computing. CI runs the SQL examples against PostgreSQL 15, PostGIS 3.5, and pgRouting 3.7.3 in a disposable service container, plus the configured Python/docs checks. These versions and results are commit-specific; Markdown-only changes are excluded by workflow path filters.
 
