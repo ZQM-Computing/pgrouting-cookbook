@@ -54,11 +54,13 @@ pytest
 ## Quickstart
 
 ```bash
-# Start the database (credentials are in docker-compose.yml)
+# Create a local, ignored environment file and replace its placeholder password.
+cp .env.example .env
+# Edit .env and set a unique PGROUTING_PASSWORD before starting.
 docker compose up -d
 
-# Run the Dijkstra example against it
-psql -h localhost -U gis -d gis -f examples/01-dijkstra/run.sql
+# Run the Dijkstra example; psql prompts for the local demo password.
+psql -h 127.0.0.1 -p 54330 -U gis -d gis -f examples/01-dijkstra/run.sql
 ```
 
 Each example is a single self-contained `run.sql`: it builds a small synthetic network, runs the pgRouting function, and prints the result. Point `psql` at any example directory's `run.sql` to try it.
@@ -141,7 +143,7 @@ CI runs every checked-in SQL example against the pinned pgRouting container. The
 
 ## Security
 
-The local Compose file publishes PostgreSQL on host port 5432 and uses the example credentials `gis/gis`. This is a disposable development fixture, not a secure database deployment. Do not expose it to untrusted networks or load sensitive production data into it. Use unique credentials, least-privilege roles, network restrictions, and protected backups for real deployments. Keep secrets and private network datasets out of Git.
+The local Compose file binds PostgreSQL to `127.0.0.1:54330` by default and requires a password supplied through the ignored local `.env` file. This is still a disposable development fixture, not a secure database deployment. Do not expose it to untrusted networks or load sensitive production data into it. Use unique credentials, least-privilege roles, network restrictions, and protected backups for real deployments. Keep `.env`, secrets, and private network datasets out of Git.
 
 ## Relationships
 
