@@ -10,13 +10,15 @@ The README documents the repository's `docker-compose.yml` stack:
 - pgRouting 3.7.3.
 - `psql` client (the Compose database image supplies it); pytest is optional for Python validation tests.
 
-Inspect `docker-compose.yml` before startup. Confirm image tags, service/volume names, loopback port binding, and demo credentials. The README says credentials are stored in the Compose file; treat these strictly as disposable local-demo credentials and do not reuse them.
+Inspect `docker-compose.yml` before startup. The database port is bound to `127.0.0.1:54330` by default; `PGROUTING_PORT` may change the host port. The container requires `PGROUTING_PASSWORD` from a local `.env` file. Create it from `.env.example`, replace the placeholder with a unique disposable password, and never commit the `.env` file. Do not reuse the demo password or database for shared/production work.
 
 ```bash
 docker --version
 docker compose version
+cp .env.example .env
+# Edit .env and replace the placeholder PGROUTING_PASSWORD.
 docker compose up -d
-psql -h 127.0.0.1 -U gis -d gis -f examples/01-dijkstra/run.sql
+psql -h 127.0.0.1 -p 54330 -U gis -d gis -f examples/01-dijkstra/run.sql
 ```
 
 The SQL examples create synthetic network data in the target database. Use only the local disposable Compose database, not a shared PostgreSQL instance. Python validation tests require pytest:
